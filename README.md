@@ -1,1 +1,27 @@
-\# 🌡️ Sobol Sensitivity Analysis &amp; PSO Optimization for Porous Fin Models &gt; Python framework for variance-based \*\*Sobol global sensitivity analysis\*\* and \*\*Particle Swarm Optimization (PSO)\*\* applied to thermal performance and heat transfer efficiency in advanced porous fin systems. ## 📌 Project Overview This repository contains the computational workflow and Python scripts for analyzing and optimizing nonlinear porous fin heat transfer models. Using simulation datasets (generated via numerical solvers such as BVP4C / Lobatto IIIA), the project quantifies how key physical parameters drive heat transfer rate and fin efficiency, then optimizes those parameters for maximum thermal performance. ### Input Parameters Analyzed - \*\*$N\_c$\*\* — Convective parameter - \*\*$N\_r$\*\* — Radiation parameter - \*\*$S$\*\* — Moving parameter - \*\*$M$\*\* — Magnetic parameter - \*\*$Bi$\*\* — Biot number ### Target Outputs - \*\*Heat Transfer Rate / Heat Flux\*\* - \*\*Fin Efficiency ($\\eta$)\*\* --- ## ⚙️ Methodology &amp; Workflow 1\. \*\*Data Preparation / Sampling:\*\* Organize 1,000–5,000 parameter combinations of $(N\_c, N\_r, S, M, Bi)$ and their corresponding numerical fin efficiency / heat transfer results. 2\. \*\*Sobol Sensitivity Analysis:\*\* - \*\*First-Order Index ($S\_1$):\*\* Measures the individual contribution of each parameter to output variance. - \*\*Total-Order Index ($S\_T$):\*\* Captures both individual effects and higher-order parameter interactions. 3\. \*\*Dominant Parameter Identification:\*\* Visualize parameter rankings and interaction effects to pinpoint which physical drivers govern thermal behavior. 4\. \*\*Thermal Optimization (PSO):\*\* Apply Particle Swarm Optimization across the parameter space to identify optimal operating combinations that maximize fin efficiency and heat transfer performance. --- ## 🛠️ Tech Stack - \*\*Language:\*\* Python 3 - \*\*Libraries:\*\* \`SALib\` (Sobol sensitivity analysis), \`NumPy\`, \`Pandas\`, \`SciPy\`, \`Matplotlib\`
+Sobol Sensitivity Analysis & PSO for Porous Fin Models
+
+About This is my first-year research repository where I am learning and implementing Sobol sensitivity analysis and Particle Swarm Optimization (PSO) in Python to assist Dr. Rekha G. Pai (Department of Mathematics, MIT Manipal) with her heat transfer research on porous fins.
+
+What this project does Using simulation data from numerical porous fin models, the goal is to figure out which physical parameters actually drive fin efficiency and heat transfer rate, and then optimize those parameters.
+
+Inputs we are analyzing:
+- Nc: Convective parameter
+- Nr: Radiation parameter
+- S: Moving parameter
+- M: Magnetic parameter
+- Bi: Biot number
+
+Outputs:
+- Heat transfer rate / heat flux
+- Fin efficiency
+
+Workflow
+1. Take the simulation dataset (1,000 to 5,000 combinations of Nc, Nr, S, M, and Bi).
+2. Run Sobol sensitivity analysis (first-order and total-order indices) to see which parameters have the biggest individual and combined
+   impact on efficiency.
+4. Visualize the parameter rankings and interactions.
+5. Use Particle Swarm Optimization (PSO) to find the parameter combinations that give the best thermal performance.
+
+Tools I am using
+- Python
+- NumPy, Pandas, SciPy, Matplotlib, and SALib
